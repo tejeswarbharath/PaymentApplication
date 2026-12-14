@@ -1,4 +1,4 @@
-package com.practical.paymentapplication.utility;
+package com.practical.paymentapplication.exception;
 
 import lombok.Getter;
 import lombok.Setter;

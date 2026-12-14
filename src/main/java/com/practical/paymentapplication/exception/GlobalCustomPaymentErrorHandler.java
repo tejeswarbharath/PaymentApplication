@@ -1,4 +1,4 @@
-package com.practical.paymentapplication.utility;
+package com.practical.paymentapplication.exception;
 
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
