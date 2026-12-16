@@ -1,58 +1,121 @@
 package com.practical.paymentapplication.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
 
 @Entity
-@Table(name = "payment")
+@Table(
+        name = "payments",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_payment_order",
+                        columnNames = "order_id"
+                ),
+                @UniqueConstraint(
+                        name = "uk_payment_request_event",
+                        columnNames = "request_event_id"
+                )
+        }
+)
 public class Payment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long payment_id;
+    private Long id;
 
-    private String payment_method;
+    @Column(name = "order_id", nullable = false)
+    private Long orderId;
 
-    @ManyToMany
-    private List<Customer> customer_info = new ArrayList<>();
+    @Column(name = "request_event_id", nullable = false)
+    private UUID requestEventId;
+
+    @Column(nullable = false)
+    private String customerId;
+
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal amount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PaymentStatus status;
+
+    private String providerReference;
+
+    private String failureReason;
+
+    private Instant processedAt;
 
     public Payment() {
     }
 
-    public Payment(long payment_id, String payment_method, List<Customer> customer_info) {
-        this.payment_id = payment_id;
-        this.payment_method = payment_method;
-        this.customer_info = customer_info != null ? customer_info : new ArrayList<>();
+    public Long getId() {
+        return id;
     }
 
-    public long getPayment_id() {
-        return payment_id;
+    public Long getOrderId() {
+        return orderId;
     }
 
-    public void setPayment_id(long payment_id) {
-        this.payment_id = payment_id;
+    public void setOrderId(Long orderId) {
+        this.orderId = orderId;
     }
 
-    public String getPayment_method() {
-        return payment_method;
+    public UUID getRequestEventId() {
+        return requestEventId;
     }
 
-    public void setPayment_method(String payment_method) {
-        this.payment_method = payment_method;
+    public void setRequestEventId(UUID requestEventId) {
+        this.requestEventId = requestEventId;
     }
 
-    public List<Customer> getCustomer_info() {
-        return customer_info;
+    public String getCustomerId() {
+        return customerId;
     }
 
-    public void setCustomer_info(List<Customer> customer_info) {
-        this.customer_info = customer_info;
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public PaymentStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(PaymentStatus status) {
+        this.status = status;
+    }
+
+    public String getProviderReference() {
+        return providerReference;
+    }
+
+    public void setProviderReference(String providerReference) {
+        this.providerReference = providerReference;
+    }
+
+    public String getFailureReason() {
+        return failureReason;
+    }
+
+    public void setFailureReason(String failureReason) {
+        this.failureReason = failureReason;
+    }
+
+    public Instant getProcessedAt() {
+        return processedAt;
+    }
+
+    public void setProcessedAt(Instant processedAt) {
+        this.processedAt = processedAt;
     }
 }

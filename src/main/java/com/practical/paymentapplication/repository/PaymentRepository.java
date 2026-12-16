@@ -1,7 +1,11 @@
 package com.practical.paymentapplication.repository;
 
-import org.springframework.stereotype.Repository;
+import com.practical.paymentapplication.entity.Payment;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
 
-@Repository
-public interface PaymentRepository {
+public interface PaymentRepository
+        extends JpaRepository<Payment, Long> {
+
+    Optional<Payment> findByOrderId(Long orderId);
 }
